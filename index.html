@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Parreño | Junior Software Developer (.NET · Android · Rust)</title>
+  <meta name="description" content="Portafolio y CV de Gabriel Parreño — Desarrollador de Software Junior en Guayaquil, Ecuador. Experiencia en .NET, SQL Server, Azure Blob Storage, Kotlin/Android y Rust." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #10b981;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .lang-btn:hover { border-color: var(--accent); }
+
+    .hero {
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .metric-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #60a5fa;
+      line-height: 1.2;
+    }
+
+    .metric-lbl {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 36px 0 8px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .card li { margin-bottom: 6px; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      background: var(--accent-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .stack-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stack-group h4 {
+      font-size: 0.92rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stack-group p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">gabriel<span>.parreño</span></div>
+      <div class="nav-actions">
+        <a class="lang-btn" href="cv-es.pdf" target="_blank" rel="noopener">CV PDF (ES)</a>
+        <a class="lang-btn" href="cv-en.pdf" target="_blank" rel="noopener">CV PDF (EN)</a>
+        <button id="langToggle" class="lang-btn" type="button">Switch to English</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="badge" data-es="Disponible para roles Junior · Remoto / Híbrido / Presencial" data-en="Open to Junior Software Developer Roles · Remote / Hybrid / On-site">
+        Disponible para roles Junior · Remoto / Híbrido / Presencial
+      </div>
+      <h1>Gabriel Parreño</h1>
+      <p class="subtitle" data-es="Desarrollador de Software Junior (.NET · SQL Server · Azure) con experiencia empresarial en producción y desarrollo de aplicaciones móviles offline-first (Kotlin, Jetpack Compose, C++) y herramientas de escritorio de alto rendimiento (Rust, Python)." data-en="Junior Software Developer (.NET · SQL Server · Azure) with enterprise production experience plus end-to-end engineering in offline-first mobile apps (Kotlin, Jetpack Compose, C++) and desktop systems (Rust, Python).">
+        Desarrollador de Software Junior (.NET · SQL Server · Azure) con experiencia empresarial en producción y desarrollo de aplicaciones móviles offline-first (Kotlin, Jetpack Compose, C++) y herramientas de escritorio de alto rendimiento (Rust, Python).
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="cv-es.pdf" target="_blank" rel="noopener" data-es="Descargar CV (Español PDF)" data-en="Download CV (Spanish PDF)">Descargar CV (Español PDF)</a>
+        <a class="btn btn-secondary" href="cv-en.pdf" target="_blank" rel="noopener" data-es="Descargar CV (Inglés PDF)" data-en="Download Resume (English PDF)">Descargar CV (Inglés PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/gab8mar" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/gab8mar/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-secondary" href="mailto:omar_parre@outlook.es">Email</a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-val">51 PRs</div>
+          <div class="metric-lbl" data-es="Integrados en 10+ cuentas corporativas" data-en="Merged across 10+ corporate accounts">Integrados en 10+ cuentas corporativas</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">6 Clientes</div>
+          <div class="metric-lbl" data-es="Migración XML a Azure Blob Storage" data-en="XML migration to Azure Blob Storage">Migración XML a Azure Blob Storage</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">24 / 24</div>
+          <div class="metric-lbl" data-es="Unit tests en migración Oracle → SQL" data-en="Unit tests in Oracle → SQL migration">Unit tests en migración Oracle → SQL</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">~90 GB</div>
+          <div class="metric-lbl" data-es="Ahorrados en BD con PDF dinámico" data-en="DB storage saved via dynamic PDFs">Ahorrados en BD con PDF dinámico</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="experience">
+      <h2 class="section-title" data-es="Experiencia Profesional" data-en="Work Experience">Experiencia Profesional</h2>
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <h3 data-es="Desarrollador de Software (.NET / Full-Stack & Cloud) — SIPECOM S.A." data-en="Software Developer (.NET / Full-Stack & Cloud) — SIPECOM S.A.">Desarrollador de Software (.NET / Full-Stack & Cloud) — SIPECOM S.A.</h3>
+            <div class="meta" data-es="Sep 2026 – Dic 2026 · Guayaquil, Ecuador" data-en="Sep 2026 – Dec 2026 · Guayaquil, Ecuador">Sep 2026 – Dic 2026 · Guayaquil, Ecuador</div>
+            <ul>
+              <li data-es="Migré el almacenamiento de XML de facturación electrónica (SRI) hacia Azure Blob Storage en 6 clientes empresariales, con TLS 1.2 en .NET Framework 4.8, respaldo JWT y generación PDF/ZIP en memoria." data-en="Migrated electronic invoicing (SRI) XML storage to Azure Blob Storage across 6 enterprise clients, implementing TLS 1.2 in .NET 4.8, JWT backup, and in-memory PDF/ZIP generation.">Migré el almacenamiento de XML de facturación electrónica (SRI) hacia Azure Blob Storage en 6 clientes empresariales, con TLS 1.2 en .NET Framework 4.8, respaldo JWT y generación PDF/ZIP en memoria.</li>
+              <li data-es="Colaboré en la migración de módulos backend desde Oracle PL/SQL hacia SQL Server en .NET 8 / ASP.NET Core con 24/24 pruebas unitarias en verde (xUnit, Moq)." data-en="Collaborated on migrating backend modules from Oracle PL/SQL to SQL Server in .NET 8 / ASP.NET Core with 24/24 passing unit tests (xUnit, Moq).">Colaboré en la migración de módulos backend desde Oracle PL/SQL hacia SQL Server en .NET 8 / ASP.NET Core con 24/24 pruebas unitarias en verde (xUnit, Moq).</li>
+              <li data-es="Desarrollé módulos de negocio (ASP.NET WebForms, 10+ Stored Procedures) y eliminé ~90 GB de códigos de barras binarios en BD generando PDFs dinámicos (GenCode128)." data-en="Built business modules (ASP.NET WebForms, 10+ Stored Procedures) and saved ~90 GB of binary barcode database storage via dynamic PDF generation (GenCode128).">Desarrollé módulos de negocio (ASP.NET WebForms, 10+ Stored Procedures) y eliminé ~90 GB de códigos de barras binarios en BD generando PDFs dinámicos (GenCode128).</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag">C# / .NET 8</span>
+            <span class="tag">.NET 4.8</span>
+            <span class="tag">SQL Server</span>
+            <span class="tag">Oracle PL/SQL</span>
+            <span class="tag">Azure Blob</span>
+            <span class="tag">xUnit</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3 data-es="Desarrollador de Software Freelance" data-en="Freelance Software Developer">Desarrollador de Software Freelance</h3>
+            <div class="meta" data-es="Nov 2021 – Actualidad · Remoto" data-en="Nov 2021 – Present · Remote">Nov 2021 – Actualidad · Remoto</div>
+            <ul>
+              <li data-es="Desarrollo integral de aplicaciones web, móviles y de escritorio a medida desde el levantamiento de requerimientos hasta la puesta en producción." data-en="End-to-end delivery of custom web, mobile, and desktop applications from requirements gathering to production deployment.">Desarrollo integral de aplicaciones web, móviles y de escritorio a medida desde el levantamiento de requerimientos hasta la puesta en producción.</li>
+              <li data-es="Diseño y mantenimiento de bases de datos relacionales en SQL Server, MySQL y SQLite con consultas optimizadas y respaldos." data-en="Relational database design and maintenance across SQL Server, MySQL, and SQLite with query optimization and backup workflows.">Diseño y mantenimiento de bases de datos relacionales en SQL Server, MySQL y SQLite con consultas optimizadas y respaldos.</li>
+              <li data-es="Implementación de interfaces modernas y APIs backend usando JavaScript, Angular, React Native, Node.js, C# y Python." data-en="Implementation of responsive frontends and backend APIs using JavaScript, Angular, React Native, Node.js, C#, and Python.">Implementación de interfaces modernas y APIs backend usando JavaScript, Angular, React Native, Node.js, C# y Python.</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Angular</span>
+            <span class="tag">React Native</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title" data-es="Proyectos Destacados en GitHub" data-en="Featured GitHub Projects">Proyectos Destacados en GitHub</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <h3>LyricDAW</h3>
+            <div class="meta">Android · v0.5.0 Release APK</div>
+            <p data-es="Estación de trabajo musical móvil offline-first para compositores y productores con audio de baja latencia en C++ (Oboe), estudios públicos/privados y UI en Jetpack Compose." data-en="Offline-first mobile DAW for songwriters and producers featuring low-latency C++ (Oboe) audio, public/private studios, and Jetpack Compose UI.">
+              Estación de trabajo musical móvil offline-first para compositores y productores con audio de baja latencia en C++ (Oboe), estudios públicos/privados y UI en Jetpack Compose.
+            </p>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">Kotlin</span>
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">C++ Oboe</span>
+            </div>
+            <p style="margin-top: 10px;"><a href="https://github.com/gab8mar/LyricDAW" target="_blank" rel="noopener">github.com/gab8mar/LyricDAW →</a></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Atlas Launcher</h3>
+            <div class="meta">Windows Desktop · ⭐ 7 GitHub Stars</div>
+            <p data-es="Launcher unificado tipo Netflix que detecta automáticamente bibliotecas de Steam, Epic Games, GOG, accesos directos y emuladores con catálogo por sagas en SQLite." data-en="Unified Netflix-style desktop game launcher auto-scanning Steam, Epic Games, GOG, shortcuts, and emulators into a saga-grouped SQLite catalog.">
+              Launcher unificado tipo Netflix que detecta automáticamente bibliotecas de Steam, Epic Games, GOG, accesos directos y emuladores con catálogo por sagas en SQLite.
+            </p>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">Rust</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Windows</span>
+            </div>
+            <p style="margin-top: 10px;"><a href="https://github.com/gab8mar/Atlas-Launcher" target="_blank" rel="noopener">github.com/gab8mar/Atlas-Launcher →</a></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>DevTime / DevFlow</h3>
+            <div class="meta">Windows Utility · E2E Tested</div>
+            <p data-es="Cronómetro flotante always-on-top para registrar horas reales por tarea con persistencia transaccional en SQLite, recuperación tras cierre inesperado y sincronización de timesheets." data-en="Lightweight always-on-top Windows time tracker with transactional SQLite persistence, crash recovery, and automated timesheet synchronization.">
+              Cronómetro flotante always-on-top para registrar horas reales por tarea con persistencia transaccional en SQLite, recuperación tras cierre inesperado y sincronización de timesheets.
+            </p>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">Rust</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">E2E Testing</span>
+            </div>
+            <p style="margin-top: 10px;"><a href="https://github.com/gab8mar/devflow" target="_blank" rel="noopener">github.com/gab8mar/devflow →</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack">
+      <h2 class="section-title" data-es="Stack Tecnológico & Educación" data-en="Tech Stack & Education">Stack Tecnológico & Educación</h2>
+      <div class="grid-2">
+        <div class="stack-group">
+          <h4 data-es="Backend, Cloud & Bases de Datos" data-en="Backend, Cloud & Databases">Backend, Cloud & Bases de Datos</h4>
+          <p>C#, .NET 8 / ASP.NET Core, .NET Framework 4.8 (WebForms, Windows Services, SOAP/ASMX), SQL Server (T-SQL), Oracle (PL/SQL), MySQL, SQLite, Azure Blob Storage, Dapper, ADO.NET, xUnit, NUnit, Moq.</p>
+        </div>
+        <div class="stack-group">
+          <h4 data-es="Móvil, Sistemas, Frontend & Formación" data-en="Mobile, Systems, Frontend & Education">Móvil, Sistemas, Frontend & Formación</h4>
+          <p>Kotlin, Jetpack Compose, C++ (Oboe), Rust, Python, JavaScript, Angular, React Native, Godot (GDScript), Git, Azure DevOps, Linux. <br/><strong>Universidad de Guayaquil:</strong> Ing. en Ciencias de la Computación (6.º semestre) · <strong>Inglés B2</strong> (EF SET).</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Gabriel Parreño &bull; Guayaquil, Ecuador &bull; <a href="mailto:omar_parre@outlook.es">omar_parre@outlook.es</a> &bull; +593 98 504 7334</div>
+      <div>
+        <a href="cv-es.pdf" target="_blank" rel="noopener">cv-es.pdf</a> &bull;
+        <a href="cv-en.pdf" target="_blank" rel="noopener">cv-en.pdf</a> &bull;
+        <a href="https://github.com/gab8mar" target="_blank" rel="noopener">github.com/gab8mar</a> &bull;
+        <a href="https://www.linkedin.com/in/gab8mar/" target="_blank" rel="noopener">linkedin.com/in/gab8mar</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('langToggle');
+    let lang = 'es';
+    btn.addEventListener('click', () => {
+      lang = lang === 'es' ? 'en' : 'es';
+      document.documentElement.lang = lang;
+      btn.textContent = lang === 'es' ? 'Switch to English' : 'Cambiar a Español';
+      document.querySelectorAll('[data-es][data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+    });
+  </script>
+</body>
+</html>
